@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iniciar Sesión — Cubiktodo</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <link rel="stylesheet" href="index.css" />
+    <link rel="icon" type="image/png" href="logo.png">
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">
+        <img src="logo.png" alt="Logo Cubiktodo" class="logo-cube-img">
+        <span class="logo-text">CUBIK<span>TODO</span></span>
+    </a>
+
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="index.html#modulos-calculadora">Calculadoras</a>
+        <a href="index.html">¿Cómo funciona?</a>
+    </nav>
+
+    <a href="login.html" class="header-avatar" style="background: rgba(255,255,255,.25);" title="Iniciar Sesión">
+        <i class="fas fa-user"></i>
+    </a>
+</header>
+
+<div class="login-wrapper">
+
+    <div class="login-card">
+        <div class="calc-header" style="text-align: center; padding: 1.5rem;">
+            <h2 style="justify-content: center;"><i class="fas fa-lock"></i> Acceso a tu cuenta</h2>
+            <p style="color: var(--green-100); font-size: 0.8rem; margin-top: 5px; font-weight: 400;">Guarda tus cubicaciones y proyectos</p>
+        </div>
+
+        <div class="calc-body">
+            <form action="index.html" method="GET" onsubmit="return simularLogin(event)">
+
+                <div class="form-group" style="margin-bottom: 1.25rem;">
+                    <label for="email"><i class="fas fa-envelope"></i> Correo Electrónico</label>
+                    <input type="email" id="email" placeholder="ejemplo@correo.com" required />
+                </div>
+
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                    <label for="password"><i class="fas fa-key"></i> Contraseña</label>
+                    <input type="password" id="password" placeholder="••••••••" required />
+                </div>
+
+                <button type="submit" class="btn-calc">
+                    Iniciar Sesión <i class="fas fa-arrow-right"></i>
+                </button>
+
+            </form>
+
+            <div class="login-footer-link">
+                ¿No tienes una cuenta? <a href="#">Regístrate aquí</a>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    © Cubiktodo | Versión Beta 0.1 | <strong>Grupo amarillo LTDA</strong>
+</footer>
+
+<script src="login.js"></script>
+
+</body>
+</html>

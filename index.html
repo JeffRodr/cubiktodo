@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Cubiktodo — Calculadora de materiales de construcción. Calcula cerámicas, pintura y revestimientos de forma fácil y precisa." />
+  <title>Cubiktodo — Calculadora de Materiales</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <link rel="stylesheet" href="index.css" />
+  <link rel="icon" type="image/png" href="logo.png">
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+  <a href="#" class="logo">
+    <img src="logo.png" alt="Logo Cubiktodo" class="logo-cube-img">
+    <span class="logo-text">CUBIK<span>TODO</span></span>
+  </a>
+
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="#modulos-calculadora">Calculadoras</a>
+    <a href="#" id="btn-como-funciona">¿Cómo funciona?</a>
+  </nav>
+
+  <div class="user-menu-container" id="user-menu-container">
+
+    <a href="login.html" class="header-avatar" id="btn-login" title="Iniciar Sesión">
+      <i class="fas fa-user"></i>
+    </a>
+
+    <div class="user-profile-btn" id="btn-profile" style="display: none;">
+      <span class="user-name" id="display-user-name">Usuario</span>
+      <div class="header-avatar logged-in">
+        <i class="fas fa-user-check"></i>
+      </div>
+    </div>
+
+    <div class="dropdown-menu" id="user-dropdown">
+      <a href="#"><i class="fas fa-id-card"></i> Perfil</a>
+      <a href="#"><i class="fas fa-history"></i> Historial</a>
+      <div class="dropdown-divider"></div>
+      <a href="#" id="btn-logout" style="color: #ef4444;"><i class="fas fa-sign-out-alt"></i> Cerrar sesión</a>
+    </div>
+  </div>
+</header>
+
+<!-- PAGE BODY -->
+
+<div class="page-wrapper">
+
+  <!-- MAIN -->
+
+  <main id="modulos-calculadora">
+
+    <!-- MODULE TABS -->
+
+    <div class="module-tabs">
+      <button class="tab-btn active" onclick="switchModule('ceramica', this)">
+        <i class="fas fa-th-large"></i> Cerámicas
+      </button>
+      <button class="tab-btn" onclick="switchModule('pintura', this)">
+        <i class="fas fa-paint-roller"></i> Pintura
+      </button>
+      <button class="tab-btn" onclick="switchModule('revestimiento', this)">
+        <i class="fas fa-layer-group"></i> Revestimiento
+      </button>
+    </div>
+
+    <!--  CERÁMICAS  -->
+
+    <div id="mod-ceramica" class="module-section active">
+      <div class="calc-card">
+        <div class="calc-header">
+          <h2><i class="fas fa-th-large"></i> Módulo: Cubicación de Cerámicas</h2>
+        </div>
+        <div class="calc-body">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label><i class="fas fa-arrows-alt-h"></i> Ancho de Pared (m)</label>
+              <input type="number" id="c-ancho" placeholder="ej: 5.0" step="0.01" min="0" />
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-arrows-alt-v"></i> Alto / Largo de Pared (m)</label>
+              <input type="number" id="c-alto" placeholder="ej: 3.0" step="0.01" min="0" />
+            </div>
+          </div>
+
+          <div class="or-divider">O ingresa el Área Total directamente</div>
+
+          <div class="form-group" style="margin-bottom:1rem;">
+            <label>
+              <i class="fas fa-vector-square"></i> Área de Pared (m²)
+              <span class="badge-opt">Opcional</span>
+            </label>
+            <input type="number" id="c-area" placeholder="ej: 15.0" step="0.01" min="0" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label><i class="fas fa-stop"></i> Área por Baldosa (m²)</label>
+              <input type="number" id="c-baldosa" placeholder="ej: 0.25" step="0.001" min="0.001" value="0.25" />
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-boxes"></i> Baldosas por Caja</label>
+              <input type="number" id="c-por-caja" placeholder="ej: 1" step="1" min="1" value="1" />
+            </div>
+          </div>
+
+          <div class="merma-block">
+            <div class="merma-top">
+              <span class="merma-label"><i class="fas fa-recycle"></i> Merma / Desperdicio</span>
+              <span class="merma-pct" id="c-merma-val">10%</span>
+            </div>
+            <input type="range" id="c-merma" min="0" max="30" value="10"
+                   oninput="document.getElementById('c-merma-val').textContent = this.value + '%'" />
+            <div class="merma-hint">Se recomienda entre 10–15 % para cortes y piezas dañadas.</div>
+          </div>
+
+          <button class="btn-calc" onclick="calcCeramica()">
+            <i class="fas fa-calculator"></i> CALCULAR
+          </button>
+
+          <!-- RESULTS -->
+          <div class="results" id="res-ceramica">
+            <div class="results-sep"></div>
+            <div class="results-title">▸ Resultado Preliminar</div>
+            <div class="result-grid">
+              <div class="r-card">
+                <div class="r-label">Área a cubrir</div>
+                <div class="r-value" id="rc-area">0</div>
+                <div class="r-unit">m²</div>
+              </div>
+              <div class="r-card">
+                <div class="r-label">Baldosas necesarias</div>
+                <div class="r-value" id="rc-baldosas">0</div>
+                <div class="r-unit">unidades</div>
+              </div>
+              <div class="r-card">
+                <div class="r-label">Cajas de Baldosas</div>
+                <div class="r-value" id="rc-cajas">0</div>
+                <div class="r-unit">cajas (sin merma)</div>
+              </div>
+              <div class="r-card main">
+                <div class="r-label">Total con Merma</div>
+                <div class="r-value" id="rc-total">0</div>
+                <div class="r-unit">cajas recomendadas</div>
+              </div>
+            </div>
+            <div class="breakdown" id="bd-ceramica"></div>
+          </div>
+
+        </div>
+      </div>
+    </div><!-- /mod-ceramica -->
+
+    <!-- PINTURA -->
+
+    <div id="mod-pintura" class="module-section">
+      <div class="calc-card">
+        <div class="calc-header">
+          <h2><i class="fas fa-paint-roller"></i> Módulo: Cubicación de Pintura</h2>
+        </div>
+        <div class="calc-body">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label><i class="fas fa-arrows-alt-h"></i> Ancho de Pared (m)</label>
+              <input type="number" id="p-ancho" placeholder="ej: 5.0" step="0.01" min="0" />
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-arrows-alt-v"></i> Alto de Pared (m)</label>
+              <input type="number" id="p-alto" placeholder="ej: 2.5" step="0.01" min="0" />
+            </div>
+          </div>
+
+          <div class="or-divider">O ingresa el Área Total directamente</div>
+
+          <div class="form-group" style="margin-bottom:1rem;">
+            <label>
+              <i class="fas fa-vector-square"></i> Área Total (m²)
+              <span class="badge-opt">Opcional</span>
+            </label>
+            <input type="number" id="p-area" placeholder="ej: 12.5" step="0.01" min="0" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label><i class="fas fa-tint"></i> Rendimiento (m²/L)</label>
+              <input type="number" id="p-rendimiento" placeholder="ej: 10" step="0.1" min="0.1" value="10" />
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-layer-group"></i> N° de Manos</label>
+              <input type="number" id="p-manos" placeholder="ej: 2" step="1" min="1" value="2" />
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:0.5rem;">
+            <label><i class="fas fa-flask"></i> Tamaño del Tarro (L)</label>
+            <input type="number" id="p-tarro" placeholder="ej: 4" step="0.5" min="0.1" value="4" />
+          </div>
+
+          <div class="merma-block">
+            <div class="merma-top">
+              <span class="merma-label"><i class="fas fa-recycle"></i> Merma / Desperdicio</span>
+              <span class="merma-pct" id="p-merma-val">10%</span>
+            </div>
+            <input type="range" id="p-merma" min="0" max="30" value="10"
+                   oninput="document.getElementById('p-merma-val').textContent = this.value + '%'" />
+            <div class="merma-hint">Se recomienda entre 10-20% para aplicación manual (brocha/rodillo). Utiliza el porcentaje mayor en superficies texturizadas o muy porosas.</div>
+          </div>
+
+          <button class="btn-calc" onclick="calcPintura()">
+            <i class="fas fa-calculator"></i> CALCULAR
+          </button>
+
+          <div class="results" id="res-pintura">
+            <div class="results-sep"></div>
+            <div class="results-title">▸ Resultado Preliminar</div>
+            <div class="result-grid">
+              <div class="r-card">
+                <div class="r-label">Área a pintar</div>
+                <div class="r-value" id="rp-area">0</div>
+                <div class="r-unit">m²</div>
+              </div>
+              <div class="r-card">
+                <div class="r-label">Litros necesarios</div>
+                <div class="r-value" id="rp-litros">0</div>
+                <div class="r-unit">litros</div>
+              </div>
+              <div class="r-card">
+                <div class="r-label">Tarros necesarios</div>
+                <div class="r-value" id="rp-tarros">0</div>
+                <div class="r-unit">tarros (sin merma)</div>
+              </div>
+              <div class="r-card main">
+                <div class="r-label">Total con Merma</div>
+                <div class="r-value" id="rp-total">0</div>
+                <div class="r-unit">tarros recomendados</div>
+              </div>
+            </div>
+            <div class="breakdown" id="bd-pintura"></div>
+          </div>
+
+        </div>
+      </div>
+    </div><!-- /mod-pintura -->
+
+    <!-- REVESTIMIENTO -->
+
+    <div id="mod-revestimiento" class="module-section">
+      <div class="calc-card">
+        <div class="calc-header">
+          <h2><i class="fas fa-layer-group"></i> Módulo: Cubicación de Revestimiento</h2>
+        </div>
+        <div class="calc-body">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label><i class="fas fa-arrows-alt-h"></i> Ancho del Área (m)</label>
+              <input type="number" id="rv-ancho" placeholder="ej: 4.0" step="0.01" min="0" />
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-arrows-alt-v"></i> Largo del Área (m)</label>
+              <input type="number" id="rv-largo" placeholder="ej: 3.0" step="0.01" min="0" />
+            </div>
+          </div>
+
+          <div class="or-divider">O ingresa el Área Total directamente</div>
+
+          <div class="form-group" style="margin-bottom:1rem;">
+            <label>
+              <i class="fas fa-vector-square"></i> Área Total (m²)
+              <span class="badge-opt">Opcional</span>
+            </label>
+            <input type="number" id="rv-area" placeholder="ej: 12.0" step="0.01" min="0" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label><i class="fas fa-ruler-horizontal"></i> Ancho del Panel (m)</label>
+              <input type="number" id="rv-panel-w" placeholder="ej: 0.9" step="0.01" min="0.01" value="0.9" />
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-ruler-vertical"></i> Alto del Panel (m)</label>
+              <input type="number" id="rv-panel-h" placeholder="ej: 2.4" step="0.01" min="0.01" value="2.4" />
+            </div>
+          </div>
+
+          <div class="merma-block">
+            <div class="merma-top">
+              <span class="merma-label"><i class="fas fa-recycle"></i> Merma / Desperdicio</span>
+              <span class="merma-pct" id="rv-merma-val">15%</span>
+            </div>
+            <input type="range" id="rv-merma" min="0" max="30" value="15"
+                   oninput="document.getElementById('rv-merma-val').textContent = this.value + '%'" />
+            <div class="merma-hint">Se recomienda un 5% para muros rectos y 10-15% para patrones diagonales o paredes con múltiples cortes (ventanas y puertas).</div>
+          </div>
+
+          <button class="btn-calc" onclick="calcRevestimiento()">
+            <i class="fas fa-calculator"></i> CALCULAR
+          </button>
+
+          <div class="results" id="res-revestimiento">
+            <div class="results-sep"></div>
+            <div class="results-title">▸ Resultado Preliminar</div>
+            <div class="result-grid">
+              <div class="r-card">
+                <div class="r-label">Área a cubrir</div>
+                <div class="r-value" id="rrv-area">0</div>
+                <div class="r-unit">m²</div>
+              </div>
+              <div class="r-card">
+                <div class="r-label">Área por Panel</div>
+                <div class="r-value" id="rrv-panel">0</div>
+                <div class="r-unit">m² / panel</div>
+              </div>
+              <div class="r-card">
+                <div class="r-label">Paneles necesarios</div>
+                <div class="r-value" id="rrv-paneles">0</div>
+                <div class="r-unit">paneles (sin merma)</div>
+              </div>
+              <div class="r-card main">
+                <div class="r-label">Total con Merma</div>
+                <div class="r-value" id="rrv-total">0</div>
+                <div class="r-unit">paneles recomendados</div>
+              </div>
+            </div>
+            <div class="breakdown" id="bd-revestimiento"></div>
+          </div>
+
+        </div>
+      </div>
+    </div><!-- /mod-revestimiento -->
+
+  </main><!-- /main -->
+
+  <!-- =================== SIDEBAR =================== -->
+  <aside class="sidebar">
+
+    <!-- How to use -->
+    <div class="side-card">
+      <div class="side-card-hdr">
+        <i class="fas fa-circle-info" style="color:var(--green-600);"></i>
+        <h4>¿Cómo usar Cubiktodo?</h4>
+      </div>
+      <div class="side-card-body">
+        <ul class="steps-list">
+          <li>
+            <span class="step-num">1</span>
+            Elige: <strong>Cerámicas / Pintura / Revestimiento</strong>.
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            Ingresa el ancho y alto del área, o escribe el área total en m².
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            Configura los datos del material (tamaño de baldosa, rendimiento del tarro, etc.).
+          </li>
+          <li>
+            <span class="step-num">4</span>
+            Ajusta el porcentaje de merma según la complejidad del proyecto.
+          </li>
+          <li>
+            <span class="step-num">5</span>
+            Presiona "Calcular" y obtén el resultado con y sin merma.
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Ad slot 1 -->
+    <div class="ad-card">
+      <div class="ad-hdr">
+        <h5>RECOMENDACIONES DE COMPRA</h5>
+        <span class="ad-pill">PATROCINADO</span>
+      </div>
+      <div class="ad-body">
+        <!--
+          GOOGLE ADSENSE - poner codigo que envien
+        -->
+        <div class="adsense-slot">
+          <i class="fas fa-store"></i>
+          Espacio Publicitario<br />Google AdSense
+        </div>
+        <div class="store-name">Ferretería Central</div>
+        <div class="store-sub">Materiales de construcción</div>
+      </div>
+    </div>
+
+    <!-- Ad slot 2 -->
+    <div class="ad-card">
+      <div class="ad-hdr">
+        <h5>MATERIALES DESTACADOS</h5>
+        <span class="ad-pill">AD</span>
+      </div>
+      <div class="ad-body">
+        <!--
+          SEGUNDO SLOT de AdSense.
+          poner codigo add
+        -->
+        <div class="adsense-slot">
+          <i class="fas fa-th"></i>
+          Espacio Publicitario<br />Google AdSense
+        </div>
+        <div class="store-name">Baldosas El Maestro</div>
+        <div class="store-sub">Cerámicas y porcelanatos premium</div>
+      </div>
+    </div>
+
+  </aside>
+
+</div>
+
+<!-- Como funciona? -->
+
+<div id="modal-how" class="modal-overlay">
+  <div class="modal-content">
+    <button class="modal-close" id="btn-close-modal"><i class="fas fa-times"></i></button>
+    <div class="side-card-hdr" style="border:none; padding-bottom: 0;">
+      <i class="fas fa-circle-info" style="color:var(--green-600); font-size: 1.4rem;"></i>
+      <h3 style="font-size: 1.3rem; color: var(--green-900);">¿Cómo usar Cubiktodo?</h3>
+    </div>
+    <div class="side-card-body" style="padding-top: 1rem;">
+      <ul class="steps-list" style="font-size: 1rem;">
+        <li><span class="step-num">1</span> Elige el material a calcular: Cerámicas, Pintura o Revestimiento.</li>
+        <li><span class="step-num">2</span> Ingresa las dimensiones (ancho y alto) o el área total en m².</li>
+        <li><span class="step-num">3</span> Configura los detalles del material (rendimiento, tamaño, etc.).</li>
+        <li><span class="step-num">4</span> Ajusta la merma sugerida deslizando la barra.</li>
+        <li><span class="step-num">5</span> Presiona <strong>CALCULAR</strong> para ver el desglose exacto.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+  © Cubiktodo | Versión Beta 0.1 | <strong>Grupo amarillo LTDA</strong> — Todos los resultados son estimaciones orientativas.
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script src="index.js"></script>
+</body>
+</html>
